@@ -1,0 +1,13 @@
+# Install a CUDA build of torch first (RTX 50-series needs CUDA 12.8+ wheels), e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=4.46
+accelerate
+bitsandbytes>=0.45
+safetensors
+huggingface_hub
+datasets
+scikit-learn
+scipy
+numpy
+matplotlib
+tqdm

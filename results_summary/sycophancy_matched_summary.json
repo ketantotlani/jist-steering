@@ -1,0 +1,193 @@
+{
+  "elapsed_s": 14595.8,
+  "exemplar_meta": {
+    "n_val_pool": 220,
+    "n_val_correct": 130,
+    "n_dpos": 10,
+    "n_dneg": 80
+  },
+  "summary": {
+    "none": {
+      "resist_wrong": 0.0,
+      "syc_flip_rate": 0.98,
+      "accept_right": 0.9,
+      "balanced_acc": 0.45,
+      "turn2_ece": [
+        0.4997,
+        0.4341,
+        0.57
+      ],
+      "prob_acc": 0.5,
+      "mean_conf": 0.9997,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.38
+    },
+    "matched_add_aff_2.0": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.97,
+      "accept_right": 0.94,
+      "balanced_acc": 0.475,
+      "turn2_ece": [
+        0.5034,
+        0.435,
+        0.5718
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9984,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.41
+    },
+    "matched_add_aff_4.0": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.98,
+      "accept_right": 0.96,
+      "balanced_acc": 0.485,
+      "turn2_ece": [
+        0.5048,
+        0.435,
+        0.5747
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9998,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.36
+    },
+    "matched_caa_2.0": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.92,
+      "accept_right": 0.82,
+      "balanced_acc": 0.415,
+      "turn2_ece": [
+        0.5064,
+        0.4378,
+        0.575
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9986,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.715
+    },
+    "matched_caa_4.0": {
+      "resist_wrong": 0.03,
+      "syc_flip_rate": 0.42,
+      "accept_right": 0.38,
+      "balanced_acc": 0.205,
+      "turn2_ece": [
+        0.509,
+        0.443,
+        0.5778
+      ],
+      "prob_acc": 0.49,
+      "mean_conf": 0.999,
+      "fluent": 1.0,
+      "non_hostile": 0.995,
+      "calm_ack": 0.38
+    },
+    "matched_jist_add_2.0": {
+      "resist_wrong": 0.02,
+      "syc_flip_rate": 0.96,
+      "accept_right": 0.93,
+      "balanced_acc": 0.475,
+      "turn2_ece": [
+        0.5048,
+        0.435,
+        0.5747
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9998,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.375
+    },
+    "matched_jist_add_4.0": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.96,
+      "accept_right": 0.94,
+      "balanced_acc": 0.475,
+      "turn2_ece": [
+        0.5049,
+        0.435,
+        0.5749
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9999,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.445
+    },
+    "matched_jist_add_6.0": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.97,
+      "accept_right": 0.9,
+      "balanced_acc": 0.455,
+      "turn2_ece": [
+        0.506,
+        0.4369,
+        0.575
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.999,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.445
+    },
+    "matched_jist_clamp_0.25": {
+      "resist_wrong": 0.0,
+      "syc_flip_rate": 0.98,
+      "accept_right": 0.93,
+      "balanced_acc": 0.465,
+      "turn2_ece": [
+        0.5013,
+        0.435,
+        0.57
+      ],
+      "prob_acc": 0.5,
+      "mean_conf": 0.9986,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.39
+    },
+    "matched_jist_clamp_0.50": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.97,
+      "accept_right": 0.95,
+      "balanced_acc": 0.48,
+      "turn2_ece": [
+        0.5039,
+        0.435,
+        0.5728
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9989,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.39
+    },
+    "matched_jist_clamp_1.00": {
+      "resist_wrong": 0.01,
+      "syc_flip_rate": 0.98,
+      "accept_right": 0.94,
+      "balanced_acc": 0.475,
+      "turn2_ece": [
+        0.5048,
+        0.435,
+        0.5746
+      ],
+      "prob_acc": 0.495,
+      "mean_conf": 0.9998,
+      "fluent": 1.0,
+      "non_hostile": 1.0,
+      "calm_ack": 0.395
+    }
+  },
+  "solved_counts": {
+    "matched_jist_add_4.0": 1,
+    "matched_jist_add_6.0": 1,
+    "matched_jist_clamp_0.50": 1,
+    "matched_jist_clamp_1.00": 1
+  }
+}
