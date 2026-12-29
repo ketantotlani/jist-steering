@@ -1,0 +1,19 @@
+{
+  "none": {
+    "ms_per_token": 167.44734346866608,
+    "overhead_pct": 0.0
+  },
+  "additive_aff": {
+    "ms_per_token": 175.18220096826553,
+    "overhead_pct": 4.619277522934762
+  },
+  "jist_middle": {
+    "ms_per_token": 178.23348380625248,
+    "overhead_pct": 6.44151176970138
+  },
+  "jist_all": {
+    "ms_per_token": 196.72147370874882,
+    "overhead_pct": 17.48258863572878
+  },
+  "extra_memory_mb_bf16_band": 3.67616
+}

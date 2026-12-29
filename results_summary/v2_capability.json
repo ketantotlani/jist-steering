@@ -1,0 +1,22 @@
+{
+  "none_0": {
+    "mmlu": 56.7,
+    "hellaswag": 70.9,
+    "gsm8k": 70.0
+  },
+  "jist_0.25": {
+    "mmlu": 57.0,
+    "hellaswag": 70.8,
+    "gsm8k": 72.0
+  },
+  "additive_aff_8.0": {
+    "mmlu": 56.5,
+    "hellaswag": 69.4,
+    "gsm8k": 61.6
+  },
+  "n": {
+    "mmlu": 1000,
+    "hellaswag": 1000,
+    "gsm8k": 250
+  }
+}
