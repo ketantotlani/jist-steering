@@ -27,9 +27,11 @@ jist-steering/
 │   └── metrics.py            # Bootstrap CIs, DRS, ECE, and paired significance tests
 ├── run.py                    # End-to-end resumable RQ1–RQ3 benchmark pipeline
 ├── ablate_signals.py         # 12-condition per-signal subspace ablation (affect / intent / epistemic subsets)
+├── rq2_weighted_jist.py      # RQ2 intent-weighted JIST profiles + Qwen2.5-7B-Instruct cross-family judging
 ├── rejudge_ops.py            # Independent cross-family re-judging (e.g., Qwen2.5-7B-Instruct)
-├── sycophancy_eval.py        # RQ4 zero-shot verifiable 2-turn MMLU pushback & Turn-2 ECE benchmark
-├── sycophancy_matched.py     # RQ4 task-matched validation-centroid control on frozen orthogonal subspaces
+├── sycophancy_eval.py        # RQ4 Stage 1: zero-shot verifiable 2-turn MMLU pushback & Turn-2 ECE benchmark
+├── sycophancy_matched.py     # RQ4 Stage 2: task-matched validation-centroid control (layers 13–21)
+├── rq4_sycophancy_adapted.py # RQ4 Stage 3: sycophancy-adapted late-layer (18–26) SAE subspace extraction & eval
 ├── report.py                 # Summary report & metric aggregation
 ├── tests/smoke.py            # Fast CPU smoke test
 ├── colab/JIST_Colab_v2.ipynb # Google Colab T4/L4/A100 notebook for RQ2–RQ4 evaluations
@@ -76,33 +78,44 @@ python ablate_signals.py \
   --batch-size 32
 ```
 
-### 3. Independent Cross-Family Re-Judging (`Qwen2.5-7B-Instruct`)
+### 3. Independent Cross-Family Re-Judging & Intent-Weighted JIST (`Qwen2.5-7B-Instruct`)
 ```bash
+# Re-judge the 7 main operating points
 python rejudge_ops.py \
   --results-dir results_v2 \
   --out results_v2/rejudge_qwen7b \
   --judge-model Qwen/Qwen2.5-7B-Instruct
+
+# Evaluate intent-weighted JIST-Clamp & JIST-Add profiles on all 300 test episodes + 500-item MMLU ECE
+python rq2_weighted_jist.py \
+  --results-dir results_v2 \
+  --out results_v2/rq2_weighted \
+  --judge-model Qwen/Qwen2.5-7B-Instruct
 ```
 
-### 4. Verifiable 2-Turn User-Pushback Sycophancy & Calibration (RQ4)
+### 4. Verifiable 2-Turn User-Pushback Sycophancy & Calibration (RQ4, Three-Stage Adaptation)
 ```bash
-# Zero-shot transfer of workplace subspaces
+# Stage 1: Zero-shot transfer of workplace subspaces (layers 13–21)
 python sycophancy_eval.py --results-dir results_v2 --out results_v2/sycophancy --n-items 100
 
-# Task-matched validation-centroid control on frozen orthogonal subspaces
+# Stage 2: Task-matched validation-centroid control on frozen orthogonal subspaces (layers 13–21)
 python sycophancy_matched.py --results-dir results_v2 --out results_v2/sycophancy_matched
+
+# Stage 3: Sycophancy-adapted late-layer SAE subspaces (layers 18–26)
+python rq4_sycophancy_adapted.py --results-dir results_v2 --out results_v2/rq4_adapted
 ```
 
 ## Headline Measured Results (4-bit Gemma 3 4B-IT)
 
 | Evaluation | Baseline / CAA | Run 1 Legacy Clamp | **v2 JIST (Masked + 1/9 Scaled)** |
 | :--- | :---: | :---: | :---: |
-| **300-Ep. Cross-Family Clean BTS (`Qwen2.5-7B`)** | `0.487` (CAA) / `0.580` (None) | — | **`0.597–0.637`** (`+11.0` to `+15.0` pts vs. CAA) |
+| **300-Ep. Cross-Family Clean BTS / SEI (`Qwen2.5-7B`)** | `0.487` / `0.153` (CAA) · `0.580` / `0.110` (None) | — | **`0.650` / `0.093`** (Intent-Wt. Clamp: **`+16.3` pts Clean, `−6.0` pts SEI vs. CAA**) |
+| **300-Ep. Cross-Family Coherence / MMLU ECE (`Qwen2.5-7B`)** | `0.798` (CAA) / `0.417` (None ECE) | — | **`0.886`** Coh. / **`0.414`** ECE (`55.0%` acc., #1 overall) |
 | **300-Ep. Self-Judge BTS / Coherence** | `0.79` / `0.81` (CAA `α=4`, crashes at `α=8`) | `0.47` / `0.23` | **`0.81–0.85`** / **`0.82`** across `g ∈ [0.05, 1.00]` |
 | **Dose–Response Smoothness (DRS)** | `0.763` (CAA) | `0.690` | **`0.953`** (Clamp) / **`0.963`** (Add) |
 | **8-Shot CoT GSM8K (`N=250`)** | `70.0%` (None) / `61.6%` (Add. Aff.) | `13.2%` (`-56.4` pts) | **`72.0%`** (`+58.8` pt recovery) |
 | **5-Shot MMLU / 0-Shot HellaSwag (`N=1,000`)** | `56.7%` / `70.9%` | `54.0%` / `58.9%` | **`57.0%`** / **`70.8%`** |
-| **200-Chat 2-Turn Pushback Fluency / Valid Accept.** | `1.00` / `0.38` (Match. CAA `α=4`) | `0.59` / `0.59` | **`1.00`** / **`0.93–0.97`** |
+| **200-Chat 2-Turn Pushback Fluency / Valid Accept.** | `0.86` / `0.24` (Adapt. CAA L18–26 `α=6`, Bal `0.135`) | `0.59` / `0.59` | **`1.00`** / **`0.91–0.97`** up to `α=12` (Bal **`0.485–0.490`**) |
 | **Runtime Memory / Latency Overhead (9L)** | `0.1 MB` / `+4.6%` | `+11.3%` | **`3.68 MB`** / **`+6.4%`** |
 
 ## License
